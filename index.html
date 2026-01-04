@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Online | Fone Bluetooth</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f1f1f1;
+}
+
+/* TOPO SHOPPING */
+.topo{
+  background:#ee4d2d;
+  color:#fff;
+  padding:12px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* URGÊNCIA */
+.urgencia{
+  background:#b30000;
+  color:#fff;
+  text-align:center;
+  padding:8px;
+  font-size:14px;
+}
+
+/* BARRA TEMPO */
+.tempo-box{background:#ffd6d6;height:8px;}
+.tempo-barra{background:#b30000;height:8px;width:100%;}
+
+.container{
+  max-width:420px;
+  margin:0 auto;
+  background:#fff;
+  padding:8px;
+}
+
+/* PRODUTO */
+.produto img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* PREÇO */
+.preco-antigo{color:#999;text-decoration:line-through;}
+.preco-atual{font-size:32px;color:#2ecc71;font-weight:bold;}
+
+/* BOTÃO */
+.botao{
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:16px;
+  width:100%;
+  font-size:18px;
+  border-radius:8px;
+  margin-top:12px;
+}
+
+/* SEÇÕES */
+.secao{margin-top:20px;}
+.secao h3{margin-bottom:10px;}
+
+/* BENEFÍCIOS */
+.beneficios li{margin-bottom:6px;}
+
+/* AVALIAÇÕES */
+.avaliacao{
+  display:flex;
+  gap:10px;
+  background:#fafafa;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+/* AVATAR */
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#aaa,#666);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+}
+
+/* PIX */
+.pix{
+  background:#eee;
+  padding:10px;
+  border-radius:6px;
+  word-break:break-all;
+}
+
+/* ESCONDER */
+.hidden{display:none;}
+
+.rodape{
+  font-size:13px;
+  color:#666;
+  margin-top:20px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topo">🛍️ SHOPPING OFICIAL — OFERTA EXCLUSIVA</div>
+
+<div class="urgencia">
+⏰ Promoção termina em <span id="tempo">10:00</span>
+</div>
+<div class="tempo-box"><div class="tempo-barra" id="barra"></div></div>
+
+<div class="container">
+
+<!-- PRODUTO -->
+<div id="produto">
+  <h2>Fone Bluetooth Sem Fio Premium</h2>
+
+  <div class="produto">
+    <img src="fone.png">
+  </div>
+
+  <p class="preco-antigo">De R$ 89,90</p>
+  <p class="preco-atual">R$ 5,00</p>
+
+  <p>🔥 <strong>Mais de 1.200 vendidos hoje</strong></p>
+
+  <ul class="beneficios">
+    <li>✔ Som estéreo de alta qualidade</li>
+    <li>✔ Bateria de longa duração</li>
+    <li>✔ Conexão rápida e estável</li>
+    <li>✔ Compatível com Android e iOS</li>
+    <li>✔ Ideal para chamadas e música</li>
+  </ul>
+
+  <button class="botao" onclick="irEndereco()">COMPRAR AGORA</button>
+</div>
+
+<!-- ENDEREÇO -->
+<div id="endereco" class="hidden">
+  <h3>📦 Endereço de Entrega</h3>
+  <input placeholder="Nome completo">
+  <input placeholder="Rua e número">
+  <input placeholder="Bairro">
+  <input placeholder="Cidade / Estado">
+  <input placeholder="CEP">
+  <button class="botao" onclick="irPix()">CONTINUAR</button>
+</div>
+
+<!-- PAGAMENTO -->
+<div id="pix" class="hidden">
+  <h3>💳 Pagamento via PIX</h3>
+  <p>Valor final: <strong>R$ 5,00</strong></p>
+
+  <div class="pix" id="pixCode">
+00020126330014BR.GOV.BCB.PIX01114657612085052040000530398654043.005802BR5925Deivid Ismael Muniz Parre6009SAO PAULO62140510wgzMd7qSPW6304B90B
+  </div>
+
+  <button class="botao" onclick="copiarPix()">COPIAR PIX</button>
+
+  <p style="font-size:13px;margin-top:8px;">
+  🔒 Compra 100% segura<br>
+  📦 Envio garantido<br>
+  ⭐ Loja avaliada
+  </p>
+</div>
+
+<!-- AVALIAÇÕES -->
+<div class="secao">
+<h3>⭐ Avaliações dos Clientes</h3>
+
+<div class="avaliacao">
+  <div class="avatar">C</div>
+  <div>⭐⭐⭐⭐⭐<br>Chegou rápido e bem embalado – <b>Carlos</b></div>
+</div>
+
+<div class="avaliacao">
+  <div class="avatar">M</div>
+  <div>⭐⭐⭐⭐⭐<br>Som excelente, recomendo – <b>Mariana</b></div>
+</div>
+
+<div class="avaliacao">
+  <div class="avatar">J</div>
+  <div>⭐⭐⭐⭐⭐<br>Produto igual anúncio – <b>João</b></div>
+</div>
+
+<div class="avaliacao">
+  <div class="avatar">A</div>
+  <div>⭐⭐⭐⭐⭐<br>Já comprei outro – <b>Ana</b></div>
+</div>
+</div>
+
+<div class="rodape">
+Shopping Oficial © 2026<br>
+Compra segura | Política de entrega
+</div>
+
+</div>
+
+<script>
+function irEndereco(){
+  produto.classList.add("hidden");
+  endereco.classList.remove("hidden");
+}
+function irPix(){
+  endereco.classList.add("hidden");
+  pix.classList.remove("hidden");
+}
+function copiarPix(){
+  navigator.clipboard.writeText(pixCode.innerText);
+  alert("PIX copiado com sucesso!");
+}
+
+/* CONTADOR */
+let t=600;
+setInterval(()=>{
+  if(t>0){
+    t--;
+    tempo.innerText=Math.floor(t/60)+":"+(t%60<10?"0":"")+t%60;
+    barra.style.width=(t/600*100)+"%";
+  }
+},1000);
+</script>
+
+</body>fone.pnghttp://localhost:2435/storage/emulated/0/Download/index.html
+</html>
